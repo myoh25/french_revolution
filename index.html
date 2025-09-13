@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프랑스 혁명: 운명의 선택</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Playfair+Display:wght@700;900&display=swap');
+
+        :root {
+            --font-main: 'Inter', 'Noto Sans KR', sans-serif;
+            --font-display: 'Playfair Display', serif;
+
+            --color-bg: #111827;
+            --color-panel: #1F2937;
+            --color-border: #374151;
+            --color-text: #F9FAFB;
+            --color-text-dim: #9CA3AF;
+            --color-text-muted: #6B7280;
+
+            --color-accent-gold: #FBBF24;
+            --color-accent-blue: #3B82F6;
+            --color-accent-red: #EF4444;
+            --color-accent-green: #22C55E;
+            --color-accent-purple: #8B5CF6;
+            --color-accent-cyan: #22D3EE;
+
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.3);
+            --shadow-glow-red: 0 0 20px rgba(239, 68, 68, 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            min-height: 100vh;
+            padding: 1rem; /* 모바일 대응 패딩 조정 */
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+        }
+
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap; 
+            gap: 1rem; 
+        }
+
+        .title-group h1 {
+            font-family: var(--font-display);
+            font-size: 2rem; /* 모바일 대응 폰트 사이즈 조정 */
+            font-weight: 900;
+            letter-spacing: -1px;
+            background: linear-gradient(120deg, var(--color-accent-gold), var(--color-accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .title-group p {
+            font-size: 0.9rem; /* 모바일 대응 폰트 사이즈 조정 */
+            color: var(--color-text-dim);
+        }
+
+        .panel {
+            background-color: var(--color-panel);
+            border-radius: 1rem;
+            border: 1px solid var(--color-border);
+            padding: 1.5rem;
+            transition: all 0.3s ease-in-out;
+            box-shadow: var(--shadow-lg);
+        }
+        .panel-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem; /* 모바일 대응 폰트 사이즈 조정 */
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .victory-condition {
+            font-size: 0.9rem;
+            color: var(--color-text-dim);
+            background-color: rgba(0,0,0,0.2);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--color-accent-gold);
+        }
+
+        .main-column { display: flex; flex-direction: column; gap: 2rem; }
+        .game-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .status-pill {
+            background-color: rgba(0,0,0,0.2);
+            padding: 0.5rem 1rem; /* 모바일 대응 패딩 조정 */
+            border-radius: 999px;
+            font-size: 0.8rem; /* 모바일 대응 폰트 사이즈 조정 */
+            font-weight: 500;
+        }
+        .status-pill strong { color: var(--color-accent-gold); }
+        .year-display {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+        #year {
+            font-family: var(--font-display);
+            font-size: 2.5rem; /* 모바일 대응 폰트 사이즈 조정 */
+            font-weight: 900;
+        }
+        #season {
+            font-size: 1.2rem; /* 모바일 대응 폰트 사이즈 조정 */
+            font-weight: 700;
+            color: var(--color-accent-cyan);
+        }
+        #screen { min-height: 300px; /* 모바일 대응 높이 조정 */ }
+        .sidebar-column { display: flex; flex-direction: column; gap: 2rem; }
+        .stat {
+            display: grid;
+            grid-template-columns: 80px 1fr 40px;
+            gap: 1rem;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        .stat-label { font-size: 0.9rem; font-weight: 500; color: var(--color-text-dim); }
+        .bar { height: 10px; background-color: #374151; border-radius: 5px; overflow: hidden; }
+        .fill { height: 100%; border-radius: 5px; transition: width 0.5s ease-out; }
+        .stat-value { font-weight: 700; text-align: right; color: var(--color-text); }
+
+        .fill-정통성, .fill-왕당파 { background: linear-gradient(90deg, #FBBF24, #F59E0B); }
+        .fill-민중지지, .fill-자코뱅클럽 { background: linear-gradient(90deg, #3B82F6, #22D3EE); }
+        .fill-재정 { background: linear-gradient(90deg, #22C55E, #34D399); }
+        .fill-군사 { background: linear-gradient(90deg, #EF4444, #DC2626); }
+        .fill-안정, .fill-교회, .fill-푀양클럽 { background: linear-gradient(90deg, #8B5CF6, #A78BFA); }
+
+        .log-container {
+            height: 150px; /* 모바일 대응 높이 조정 */
+            overflow-y: auto; font-family: 'SF Mono', 'Courier New', monospace; font-size: 0.8rem;
+            line-height: 1.6; background-color: #111827; border-radius: 0.5rem; padding: 1rem;
+        }
+        .log-container div { opacity: 0; transform: translateY(10px); animation: fadeInLog 0.5s forwards; margin-bottom: 0.25rem; }
+        .log-container div .turn-tag { color: var(--color-accent-gold); font-weight: bold; margin-right: 0.5em; }
+        @keyframes fadeInLog { to { opacity: 1; transform: translateY(0); } }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--color-panel); }
+        ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-text-muted); }
+
+        .event-card { animation: popIn 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+        .event-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--color-accent-gold); }
+        .event-desc { font-size: 1rem; color: var(--color-text-dim); line-height: 1.7; margin-bottom: 1.5rem; }
+        .choice-container { display: flex; flex-direction: column; gap: 1rem; }
+        .choice {
+            display: block; width: 100%; text-align: left; background-color: rgba(255,255,255,0.03); border: 1px solid var(--color-border);
+            border-radius: 0.75rem; padding: 1.25rem; transition: all 0.2s ease; cursor: pointer; color: var(--color-text);
+        }
+        .choice p, .choice div, .choice span { color: var(--color-text); }
+        .choice:hover { border-color: var(--color-accent-blue); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+        .choice-text { font-size: 1rem; font-weight: 500; margin-bottom: 0.75rem; }
+        .choice-effects { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .effect-tag { font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 999px; font-weight: 500; }
+        .effect-positive { background-color: rgba(34, 197, 94, 0.1); color: var(--color-accent-green); }
+        .effect-negative { background-color: rgba(239, 68, 68, 0.1); color: var(--color-accent-red); }
+
+        .artifact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .artifact-card {
+            display: flex; align-items: center; gap: 1rem; padding: 1rem; background-color: #111827;
+            border-radius: 0.5rem; border: 1px solid var(--color-border);
+        }
+        .artifact-icon { font-size: 1.5rem; }
+        .artifact-info h4 { font-size: 1rem; font-weight: 700; color: var(--color-accent-cyan); }
+        .artifact-info p { font-size: 0.8rem; color: var(--color-text-dim); }
+        .artifact-card button { margin-left: auto; padding: 0.5rem 1rem; font-size: 0.8rem; font-weight: 700; }
+        
+        .btn {
+            background: linear-gradient(120deg, var(--color-accent-blue), var(--color-accent-purple)); color: white; border: none;
+            border-radius: 0.5rem; padding: 0.75rem 1.5rem; font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s ease; box-shadow: var(--shadow-md);
+        }
+        .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg), var(--shadow-glow); }
+        .btn:disabled { background: var(--color-text-muted); cursor: not-allowed; transform: none; box-shadow: none; }
+
+        .end-card, .start-card { text-align: center; padding: 2rem; }
+        .end-card h2, .start-card h2 { font-family: var(--font-display); font-size: 2.5rem; margin-bottom: 1rem; }
+        .end-card .victory { color: var(--color-accent-gold); }
+        .end-card .defeat { color: var(--color-accent-red); }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            body { padding: 1rem; }
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 1.5rem;
+            }
+            .title-group h1 { font-size: 2rem; }
+            .year-display {
+                gap: 0.25rem;
+            }
+            #year {
+                font-size: 2.5rem;
+            }
+            #season {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="title-group">
+                <h1>프랑스 혁명: 운명의 선택</h1>
+                <p>1789-1799, 당신의 선택이 새로운 역사를 만듭니다.</p>
+            </div>
+            <button class="btn" id="resetBtn">🔄 새 게임</button>
+        </header>
+
+        <main class="main-column">
+            <div class="panel">
+                <div class="game-status">
+                    <div class="status-pill">
+                        👤 역할: <strong id="roleName">대기중</strong>
+                    </div>
+                    <div class="year-display">
+                        <span id="year">1789</span>
+                        <span id="season">상반기</span>
+                    </div>
+                </div>
+            </div>
+            <div class="panel" id="screen-panel">
+                <div id="screen"></div>
+            </div>
+        </main>
+
+        <aside class="sidebar-column">
+            <div class="panel" id="victory-panel" style="display:none;">
+                <h2 class="panel-title">🏆 승리 조건</h2>
+                <div id="victory-condition" class="victory-condition"></div>
+            </div>
+            <div class="panel">
+                <h2 class="panel-title">⚖️ 국가 지표</h2>
+                <div id="stats"></div>
+            </div>
+            <div class="panel">
+                <h2 class="panel-title">🏛️ 정치 세력</h2>
+                <div id="factions"></div>
+            </div>
+            <div class="panel">
+                <h2 class="panel-title">📜 역사의 기록</h2>
+                <div id="log" class="log-container"></div>
+            </div>
+            <div class="panel">
+                <h2 class="panel-title">✨ 아티팩트</h2>
+                <div id="artifacts" class="artifact-container"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+    (() => {
+        // =====================================
+        // 프랑스 혁명 시뮬레이션: v15.0 (최종 밸런스 조정 및 콘텐츠 확장)
+        // =====================================
+
+        const R = { LOUIS: '루이 16세', ROBES: '로베스피에르', NAPO: '나폴레옹', SANS: '상퀼로트' };
+        const ICONS = { [R.LOUIS]: '👑', [R.ROBES]: '⚖️', [R.NAPO]: '🦅', [R.SANS]: '🔥' };
+        
+        const INITIAL_YEAR = 1789;
+        const END_YEAR = 1799;
+        const SEASONS = ['상반기', '하반기'];
+        const STAT_KEYS = ['정통성','민중지지','재정','군사','안정'];
+        const FACTION_KEYS = ['왕당파', '교회', '푀양클럽', '자코뱅클럽'];
+        
+        let state = {};
+
+        const ROLE_TRAITS = {
+            [R.LOUIS]: { desc:'절대왕정의 수호자. "짐이 곧 국가다."', victoryText: '정통성 70, 왕당파 70 이상을 달성하여 왕권신수설을 선포하십시오.' },
+            [R.ROBES]: { desc:'덕과 공포에 기반한 공화국을 꿈꾸는 혁명가.', victoryText: '테르미도르 반동에서 살아남고, 자코뱅 클럽 지지 95 이상을 달성하여 덕의 공화국을 선포하십시오.' },
+            [R.NAPO]: { desc:'혼란을 종식시킬 군사적 천재. "내 사전에 불가능은 없다."', victoryText: '1799년 하반기까지 생존하고, 군사력 90 이상을 달성하여 쿠데타를 성공시키십시오.' },
+            [R.SANS]: { desc:'파리 민중의 분노. "빵과 자유를!"', victoryText: '바뵈프의 음모에 가담하고, 1797년 이후까지 생존하여 평등 공화국을 선포하십시오.' }
+        };
+        
+        const ARTIFACTS = {
+            [R.LOUIS]: [
+                { name: '성유 붓기 의식', desc: '왕의 신성한 권위를 선포하여 정통성과 교회 지지를 얻습니다.', icon:'🕊️', effects: {stats: {'정통성':+25, '재정':-10}, factions: {'교회':+15, '왕당파':+10}}},
+                { name: '스위스 용병 고용', desc: '막대한 자금을 들여 충성스러운 용병을 고용, 군사력과 안정을 확보합니다.', icon:'🛡️', effects: {stats: {'군사':+20, '안정':+15, '재정':-25}}},
+                { name: '왕실 칙령', desc: '왕의 절대 권위를 선포하여 정통성을 강화하지만, 민중의 반발을 삽니다.', icon:'📜', effects: {stats: {'정통성':+20, '안정':+10, '민중지지':-15}}}
+            ],
+            [R.ROBES]: [
+                { name: '혁명의 적 선포', desc: '반혁명 세력을 "인민의 적"으로 규정하고 공포 분위기를 조성하여 정적을 숙청합니다.', icon:'⚖️', effects: {stats: {'안정':+25, '민중지지':-10}, factions: {'푀양클럽':-20, '왕당파':-15, '자코뱅클럽':+10}}},
+                { name: '최고 존재 축제', desc: '이성에 기반한 새로운 국가 종교 축제를 열어 민중을 계몽하고 자코뱅의 지지를 얻습니다.', icon:'☀️', effects: {stats: {'민중지지':+20, '안정':+5}, factions: {'자코뱅클럽':+15, '교회':-20}}},
+                { name: '인민의 벗', desc: '마라의 신문을 이용하여 급진적인 여론을 형성하고, 민중과 자코뱅의 지지를 극대화합니다.', icon:'📰', effects: {stats: {'민중지지':+25, '안정':-15}, factions: {'자코뱅클럽':+20, '푀양클럽':-10}}}
+            ],
+            [R.NAPO]: [
+                { name: '포병 전술 교본', desc: '획기적인 포병 전술을 집대성하여 군대의 전투력을 비약적으로 향상시킵니다.', icon:'📖', effects: {stats: {'군사':+30}}},
+                { name: '조세핀의 살롱', desc: '아내 조세핀의 사교계를 활용하여 파리 상류층의 지지를 확보하고 정치적 영향력을 키웁니다.', icon:'🥂', effects: {stats: {'민중지지':+15, '안정':+10}, factions: {'푀양클럽':+15}}},
+                { name: '이탈리아 군단', desc: '이탈리아 원정에서 얻은 막대한 전리품으로 당신을 따르는 정예 군단을 무장시킵니다.', icon:'⚔️', effects: {stats: {'군사':+20, '재정':+20}}}
+            ],
+            [R.SANS]:[
+                { name: '파리 코뮌 총궐기', desc: '파리 민중을 총동원하여 혁명 정부에 압력을 행사하고 민중의 요구를 관철시킵니다.', icon:'✊', effects: {stats: {'민중지지':+40, '안정':-20, '재정':-10}, factions: {'자코뱅클럽':+20, '푀양클럽':-20}}},
+                { name: '인민재판', desc: '민중의 이름으로 반혁명 혐의자들을 심판하여 공포를 통해 안정을 다지고, 자코뱅의 영향력을 강화합니다.', icon:'⚖️', effects: {stats: {'안정':+20, '민중지지':+5}, factions: {'왕당파':-20, '푀양클럽':-10, '자코뱅클럽':+15}}},
+                { name: '빵과 자유를!', desc: '부유층의 식량 창고를 습격하여 굶주린 민중에게 빵을 분배합니다.', icon:'🥖', effects: {stats: {'민중지지':+35, '재정':-15}}}
+            ]
+        };
+        
+        const EVENTS = {
+            [R.LOUIS]: {
+                '1789-상반기': [{ k:'[역사] 삼부회 소집', desc:'재정 위기 해결을 위해 175년만에 삼부회가 소집되었습니다. 표결 방식을 두고 제3신분이 거세게 반발합니다.', choices:[{text:'전통대로 신분별 표결을 고수한다', effects:{stats:{'정통성':+10,'민중지지':-15}, factions:{'왕당파':+10, '교회':+10, '자코뱅클럽':-20}}}, {text:'제3신분의 요구대로 머리수 표결을 수용한다', effects:{stats:{'정통성':-15,'민중지지':+15,'안정':+5}, factions:{'자코뱅클럽':+15, '왕당파':-15}}}]}, { k:'[역사] 테니스 코트의 서약', desc:'제3신분 대표들이 헌법 제정까지 해산하지 않겠다고 선언했습니다. 당신의 권위에 대한 정면 도전입니다.', choices:[{text:'군대를 동원해 강제 해산시킨다', effects:{stats:{'정통성':+10, '안정':-15, '민중지지':-20}, factions:{'왕당파':+15, '자코뱅클럽':-20}}}, {text:'사태를 묵인하고 지켜본다', effects:{stats:{'정통성':-10, '안정':+5, '민중지지':+10}, factions:{'푀양클럽':+10}}}]}],
+                '1789-하반기': [{ k:'[역사] 여성들의 베르사유 행진', desc:'굶주린 파리의 여성들이 빵을 요구하며 베르사유 궁전으로 행진했습니다. 그들의 분노가 궁전 문 앞까지 찼습니다.', choices:[{text:'식량 공급을 약속하고 파리로 돌아간다', effects:{stats:{'민중지지':+10, '정통성':-15, '안정':-10}}}, {text:'근위대에 발포를 명령한다', effects:{stats:{'민중지지':-25, '정통성':+5, '안정':-15}, factions:{'왕당파':+10}}}]}, {k:'[역사] 마리 앙투아네트의 조언', desc:'왕비는 오스트리아의 친정에 도움을 요청하여 혁명을 진압해야 한다고 주장합니다.', choices:[{text:'왕비의 의견을 따른다', effects:{stats:{'군사':+10, '정통성':-10}, factions:{'왕당파':+10, '푀양클럽':-10}}}, {text:'아직은 때가 아니다. 신중해야 한다', effects:{stats:{'안정':+5}, factions:{'푀양클럽':+5}}}]}],
+                '1790-상반기': [{k:'[역사] 성직자 민사 기본법', desc:'성직자를 국가 공무원으로 만들고 선서를 강요하는 법안에 대한 재가 요청이 왔습니다. 이는 교황의 권위에 대한 도전입니다.', choices:[{text:'교회의 편에 서서 거부권을 행사한다', effects:{stats:{'안정':+5}, factions:{'교회':+30, '왕당파':+5, '자코뱅클럽':-15}}}, {text:'혁명의 흐름을 거스를 수 없다. 재가한다', effects:{stats:{'안정':-15, '정통성':-10}, factions:{'교회':-100, '자코뱅클럽':+15}}}]}, {k:'[역사] 미라보의 비밀 거래', desc:'온건 혁명파의 거두 미라보가 당신에게 비밀리에 접근하여, 막대한 자금을 대가로 왕권을 지켜주겠다고 제안합니다.', choices:[{text:'그의 제안을 받아들인다', effects:{stats:{'재정':-15, '안정':+15}, factions:{'푀양클럽':+15, '왕당파':-10}}}, {text:'혁명가와 거래할 수 없다. 거절한다', effects:{stats:{'정통성':+5}, factions:{'왕당파':+5, '푀양클럽':-10}}}]}],
+                '1790-하반기': [{k:'[역사] 망명 귀족 대책', desc:'혁명을 피해 망명한 귀족(에미그레)들이 국경 밖에서 반혁명 활동을 벌이고 있습니다.', choices:[{text:'그들의 재산을 몰수하고 귀국을 금지한다', effects:{stats:{'재정':+10, '안정':-10}, factions:{'자코뱅클럽':+10, '왕당파':-15}}}, {text:'유화책으로 귀국을 설득한다', effects:{stats:{'안정':+5, '정통성':+5}, factions:{'왕당파':+10, '푀양클럽':+5}}}]}],
+                '1791-상반기': [{k:'[역사] 바렌 도주 시도', desc:'파리를 탈출하여 왕당파와 합류하려던 계획이 바렌에서 발각되었습니다. 당신과 가족의 운명이 경각에 달렸습니다.', choices:[{text:'국민의회에 사과하고 헌법을 수호하겠다 맹세한다', effects:{stats:{'정통성':-25,'안정':+10,'민중지지':-15}, factions:{'푀양클럽':+15, '왕당파':-20}}}, {text:'오스트리아에 있는 처가에 구원을 요청한다', effects:{stats:{'군사':+10,'정통성':-20,'안정':-20}, factions:{'왕당파':+10, '자코뱅클럽':-15}}}]}],
+                '1791-하반기': [{k:'[역사] 1791년 헌법 수용', desc:'입헌군주제를 골자로 한 새로운 헌법이 통과되었습니다. 이제 당신은 "프랑스인의 왕"이 됩니다.', choices:[{text:'헌법에 선서하고 입헌군주가 된다', effects:{stats:{'정통성':-15, '안정':+15}, factions:{'푀양클럽':+20, '왕당파':-15}}}, {text:'선서를 거부하고 왕의 권위를 지킨다', effects:{stats:{'정통성':+10, '안정':-20}, factions:{'왕당파':+15, '푀양클럽':-20}}}]}],
+                '1792-상반기': [{k:'[역사] 대 오스트리아 선전포고', desc:'입법의회 내 호전파들이 오스트리아와의 전쟁을 강력히 주장합니다. 당신의 결정에 따라 전쟁이 시작될 수 있습니다.', choices:[{text:'전쟁을 승인한다 (혁명 세력 약화 의도)', effects:{stats:{'군사':+10, '재정':-15, '안정':-15}, factions:{'자코뱅클럽':+10, '왕당파':-10}}}, {text:'전쟁을 반대하여 평화를 유지한다', effects:{stats:{'안정':+10, '민중지지':-5}, factions:{'푀양클럽':+10}}}]}],
+                '1792-하반기': [{ k:'[역사] 8월 10일 사건', desc:'성난 민중이 튈르리 궁을 습격했습니다. 스위스 용병들이 필사적으로 저항하고 있습니다. 어떻게 하시겠습니까?', choices:[{text:'용병들에게 항복을 명령하여 유혈사태를 피한다', effects:{stats:{'정통성':-25, '안정':-20}, factions:{'왕당파':-20, '자코뱅클럽':+10}}}, {text:'끝까지 저항하라고 명령한다', effects:{stats:{'정통성':-20, '군사':-10, '민중지지':-20}, factions:{'왕당파':-15}}}, {text:'순순히 국민의 심판을 받는다', defeat: true, defeatMessage: '당신은 국민의 심판을 받아들였고, 역사는 당신을 단두대로 이끌었습니다.'}]}],
+                '1793-상반기': [{k:'[가상] 구출 시도', desc:'탕플 탑에 유폐된 당신을 구출하려는 왕당파의 비밀 계획이 탐지되었습니다. 탈출을 시도하시겠습니까?', choices:[{text:'과감하게 탈출을 감행한다', effects:{stats:{'정통성':+20, '안정':-10}, factions:{'왕당파':+20}}}, {text:'너무 위험하다. 때를 기다린다', effects:{stats:{'안정':+5, '정통성':-5}}}]}],
+                '1793-하반기': [{k:'[가상] 방데 반란', desc:'지방에서 왕당파와 가톨릭 세력이 연합하여 대규모 반란을 일으켰습니다. 그들은 당신의 복위를 외치고 있습니다.', choices:[{text:'밀사를 보내 그들을 지지한다', effects:{stats:{'군사':-10, '정통성':+15}, factions:{'왕당파':+20, '교회':+10}}}, {text:'내전은 안된다. 관여하지 않는다', effects:{stats:{'안정':+5}}}]}],
+                '1794-상반기': [{k:'[가상] 외국 군대의 개입', desc:'오스트리아-프로이센 연합군이 파리를 향해 진격하고 있습니다. 그들은 당신의 석방을 요구합니다.', choices:[{text:'연합군과 협상하여 복위를 꾀한다', effects:{stats:{'군사':+15, '정통성':+20, '민중지지':-30}}}, {text:'외세의 힘을 빌릴 수 없다', effects:{stats:{'정통성':+5, '민중지지':+10}}}]}],
+                '1794-하반기': [{k:'[가상] 테르미도르 반동', desc:'로베스피에르가 실각했습니다! 혼란 속에서 당신의 지지자들이 석방을 요구하고 있습니다.', choices:[{text:'왕당파와 함께 권력 복귀를 꾀한다', effects:{stats:{'정통성':+15, '안정':+5}, factions:{'왕당파':+15, '푀양클럽':+10, '자코뱅클럽':-20}}}, {text:'아직 때가 아니다. 신중히 움직인다', effects:{stats:{'안정':+5}, factions:{'왕당파':+5}}}]}],
+            },
+            [R.ROBES]: {
+                 '1789-상반기': [{k:'[역사] 삼부회에서의 연설', desc:'당신은 제3신분 대표로서 "인민의 권리"를 연설하여 명성을 얻었습니다.', choices:[{text:'보통선거권을 주장한다', effects:{stats:{'민중지지':+10}, factions:{'자코뱅클럽':+10, '푀양클럽':+5, '왕당파':-5}}}, {text:'우선은 머리수 표결부터 관철시킨다', effects:{stats:{'민중지지':+5}, factions:{'자코뱅클럽':+5, '푀양클럽':+5}}}]}],
+                 '1789-하반기': [{k:'[역사] 자코뱅 클럽 가입', desc:'브르타뉴 클럽이 파리로 이전하며 자코뱅 클럽으로 이름을 바꿨습니다. 혁명의 중심이 될 이곳에서 당신의 목소리를 내야 합니다.', choices:[{text:'클럽의 회장직에 도전한다', effects:{factions:{'자코뱅클럽':+15, '푀양클럽':-5}}}, {text:'조용히 활동하며 영향력을 키운다', effects:{factions:{'자코뱅클럽':+10}}}]}],
+                 '1790-상반기': [{k:'[역사] 사형제 폐지 논쟁', desc:'당신은 계몽주의 사상에 따라 사형제 폐지를 주장합니다. 그러나 많은 동료들이 반대하고 있습니다.', choices:[{text:'인도주의적 원칙을 고수한다', effects:{stats:{'안정':+5}, factions:{'푀양클럽':+10, '자코뱅클럽':-5}}}, {text:'정치적 현실을 고려해 한발 물러선다', effects:{stats:{'민중지지':+5}, factions:{'자코뱅클럽':+5}}}]}],
+                 '1791-상반기': [{k:'[역사] 자기부정의 법령', desc:'제헌의회 의원이 입법의회 의원으로 선출될 수 없도록 하는 법령을 제안합니다. 당신의 청렴함을 보여줄 기회입니다.', choices:[{text:'법령을 강력하게 추진한다', effects:{stats:{'민중지지':+10, '정통성':-5}, factions:{'자코뱅클럽':+10, '푀양클럽':-10}}}, {text:'동료들의 반발에 부딪혀 철회한다', effects:{stats:{}, factions:{'푀양클럽':+5}}}]}],
+                 '1791-하반기': [{k:'[역사] 입법의회 선거', desc:'새로운 의회 선거에서 자코뱅 클럽의 영향력을 확대해야 합니다.', choices:[{text:'급진적 공화주의를 설파한다', effects:{stats:{'민중지지':+10}, factions:{'자코뱅클럽':+15, '푀양클럽':-10}}}, {text:'온건파와 연대하여 세력을 넓힌다', effects:{stats:{'안정':+5}, factions:{'자코뱅클럽':+5, '푀양클럽':+10}}}]}],
+                 '1792-상반기': [{k:'[역사] 전쟁 반대 연설', desc:'지롱드파가 주도하는 오스트리아와의 전쟁에 반대하는 연설을 합니다. "무장한 선교사는 환영받지 못합니다!"', choices:[{text:'전쟁의 위험성을 강력히 경고한다', effects:{stats:{'민중지지':-5, '안정':+10}, factions:{'자코뱅클럽':+10, '푀양클럽':-10}}}, {text:'애국심에 호소하는 여론에 편승한다', effects:{stats:{'민중지지':+5, '군사':+5}, factions:{'자코뱅클럽':-5}}}]}],
+                 '1792-하반기': [{k:'[역사] 국왕 재판', desc:'폐위된 루이 카페(루이 16세)의 처리를 두고 의회가 격렬하게 대립합니다. 당신의 한 마디가 그의 운명을 결정합니다.', choices:[{text:'"왕은 죽어야만 한다, 조국이 살기 위해." 사형을 주장한다', effects:{stats:{'민중지지':+15, '정통성':-20, '안정':-10}, factions:{'자코뱅클럽':+20, '왕당파':-20}}}, {text:'국민 투표로 결정하자고 제안한다', effects:{stats:{'안정':+5}, factions:{'푀양클럽':+10, '자코뱅클럽':-10}}}]}],
+                 '1793-상반기': [{k:'[역사] 지롱드파 숙청', desc:'혁명의 주도권을 두고 온건한 지롱드파와의 갈등이 극에 달했습니다. 상퀼로트가 의회를 포위했습니다.', choices:[{text:'상퀼로트와 함께 지롱드파를 축출한다', effects:{stats:{'민중지지':+15, '안정':-15}, factions:{'자코뱅클럽':+20, '푀양클럽':-25}}}, {text:'의회 내에서 정치적으로 해결한다', effects:{stats:{'안정':+10}, factions:{'푀양클럽':+10, '자코뱅클럽':-10}}}]}],
+                 '1793-하반기': [{k:'[역사] 공안위원회', desc:'내외의 위협에 맞서기 위해 막강한 권력을 가진 공안위원회가 창설되었습니다. 당신이 그 중심에 서게 됩니다.', choices:[{text:'공포를 통해 혁명을 구원한다', effects:{stats:{'안정':+15, '군사':+5}, factions:{'자코뱅클럽':+15, '푀양클럽':-10}}}, {text:'권력 남용을 경계하며 온건하게 운영한다', effects:{stats:{'안정':+5}, factions:{'푀양클럽':+10}}}]}],
+                 '1794-상반기': [{k:'[역사] 에베르파와 당통파 숙청', desc:'당신보다 더 급진적인 에베르파와, 공포정치에 싫증을 느낀 당통파가 당신의 권력을 위협합니다.', choices:[{text:'양쪽 모두를 숙청하여 권력을 공고히 한다', effects:{stats:{'안정':+20, '민중지지':-15}, factions:{'자코뱅클럽':+10, '푀양클럽':-15}}}, {text:'당통과 손을 잡고 에베르파를 친다', effects:{stats:{'안정':+10, '민중지지':-5}, factions:{'푀양클럽':+10, '자코뱅클럽':-10}}}]}],
+                 '1794-하반기': [{k:'[역사] 테르미도르 반동', desc:'계속되는 공포정치에 지친 의원들이 당신을 탄핵하려 합니다. 당신의 운명이 경각에 달렸습니다.', choices:[{text:'파리 코뮌과 상퀼로트의 지지를 호소하며 저항한다', effects:{stats:{'민중지지':+15,'안정':-25,'군사':-10}, factions:{'자코뱅클럽':+20, '푀양클럽':-20}}}, {text:'국민공회에서 연설로 반대파를 논파하려 시도한다', effects:{stats:{'안정':-15, '정통성':-10}, factions:{'자코뱅클럽':-10}}}, {text:'모든 것을 받아들이고 운명에 몸을 맡긴다', defeat: true, defeatMessage: '당신은 저항을 포기했고, 동지들의 칼날이 당신을 단두대로 보냈습니다.'}]}],
+                 '1795-상반기': [{k:'[가상] 총재정부 수립', desc:'테르미도르의 위기를 넘긴 당신은 새로운 헌법을 제정하고 5명의 총재가 이끄는 정부를 수립합니다.', choices:[{text:'권력을 총재들에게 분산시킨다', effects:{stats:{'안정':+15, '민중지지':-10}, factions:{'푀양클럽':+15, '자코뱅클럽':-15}}}, {text:'사실상의 독재관이 되어 권력을 장악한다', effects:{stats:{'안정':+20, '민중지지':-15, '정통성':-10}, factions:{'자코뱅클럽':+10, '푀양클럽':-20}}}]}],
+                 '1795-하반기': [{k:'[가상] 바뵈프의 음모', desc:'공산주의의 선구자 바뵈프가 완전한 평등을 주장하며 당신의 정부를 전복시키려 합니다.', choices:[{text:'혁명의 적으로 간주하고 처단한다', effects:{stats:{'안정':+10, '민중지지':-15}, factions:{'자코뱅클럽':-10}}}, {text:'그의 사상을 일부 수용하여 토지 개혁을 추진한다', effects:{stats:{'민중지지':+15, '재정':-10, '안정':-10}, factions:{'자코뱅클럽':+10, '푀양클럽':-15}}}]}],
+                 '1796-상반기': [{k:'[가상] 최고 존재 축제', desc:'비기독교화 운동의 대안으로, 이성에 기반한 새로운 국가 종교 "최고 존재 숭배"를 제정하려 합니다.', choices:[{text:'성대한 축제를 열어 선포한다', effects:{stats:{'민중지지':+10, '안정':+5}, factions:{'자코뱅클럽':+15, '교회':-25}}}, {text:'시기상조다. 내부 결속부터 다진다', effects:{stats:{'안정':+5}, factions:{'자코뱅클럽':+5}}}]}],
+                 '1797-하반기': [{k:'[가상] 나폴레옹의 부상', desc:'이탈리아에서 연전연승하는 나폴레옹 장군이 정치적 야심을 드러내고 있습니다.', choices:[{text:'그를 파리로 소환하여 견제한다', effects:{stats:{'군사':-10, '안정':+5}}}, {text:'그의 인기를 이용하여 군사력을 강화한다', effects:{stats:{'군사':+15, '민중지지':-5}}}]}],
+            },
+            [R.NAPO]:{
+                '1789-상반기': [{k:'[역사] 파리의 혼란', desc:'수도 파리에서 바스티유 감옥이 함락되었다는 소식이 코르시카의 주둔지까지 들려옵니다.', choices:[{text:'왕당파 장교들을 비판한다', effects:{stats:{'군사':-5}, factions:{'자코뱅클럽':+5}}}, {text:'군인의 본분에만 충실한다', effects:{stats:{'군사':+5}}}]}],
+                '1791-상반기': [{k:'[역사] 보케르의 저녁식사', desc:'공화정을 옹호하는 내용의 팸플릿을 저술합니다. 어떻게 출판하시겠습니까?', choices:[{text:'내 이름을 걸고 당당하게 출판한다', effects:{stats:{'민중지지':+10}, factions:{'자코뱅클럽':+10}}}, {text:'익명으로 출판하여 위험을 피한다', effects:{stats:{'민중지지':+5, '안정':-5}, factions:{'자코뱅클럽':+5}}}]}],
+                '1792-상반기': [{k:'[역사] 튈르리 궁 습격', desc:'휴가차 파리에 온 당신은 민중이 튈르리 궁을 습격하고 왕가를 모욕하는 장면을 목격합니다. 어떤 생각이 드십니까?', choices:[{text:'광적인 민중과 무능한 왕, 둘 다 혐오스럽다', effects:{stats:{'군사':+5, '민중지지':-5}, factions:{'자코뱅클럽':-5, '푀양클럽':+5}}}, {text:'저런 군중을 통제할 강력한 지도자가 필요하다', effects:{stats:{'군사':+10, '안정':+5}, factions:{'푀양클럽':+5}}}, {text:'왕가의 비극에 동정심을 느낀다', effects:{stats:{'군사':-5, '안정':-5}, factions:{'왕당파':+10}}}]}],
+                '1793-하반기': [{k:'[역사] 툴롱 포위전', desc:'왕당파와 영국군이 점령한 툴롱 항을 탈환할 작전을 제안할 기회가 왔습니다.', choices:[{text:'대담한 포병 전술을 제안한다', effects:{stats:{'군사':+20, '민중지지':+5}, factions:{'자코뱅클럽':+10}}}, {text:'정공법으로 성벽을 공략하자고 주장한다', effects:{stats:{'군사':-15, '민중지지':-10}}}]}],
+                '1794-상반기': [{k:'[역사] 테르미도르 반동', desc:'당신을 후원하던 로베스피에르가 실각했습니다. 당신 또한 "테러리스트"로 몰려 투옥될 위기에 처했습니다.', choices:[{text:'총재정부의 실력자 바라스에게 접근한다', effects:{stats:{'안정':+5}, factions:{'푀양클럽':+10}}}, {text:'군인으로서 명예롭게 운명을 받아들인다', effects:{stats:{'군사':-10, '안정':-10}}}]}],
+                '1795-하반기': [{k:'[역사] 방데미에르 13일', desc:'왕당파가 파리에서 반란을 일으켰습니다. 총재정부는 당신에게 진압을 맡깁니다.', choices:[{text:'"한 줌의 포도알"로 반란을 쓸어버린다', effects:{stats:{'군사':+15,'안정':+10,'민중지지':-8}, factions:{'왕당파':-20, '푀양클럽':+10}}}, {text:'최소한의 피해로 진압하고 주동자만 체포한다', effects:{stats:{'안정':+5,'군사':+5,'민중지지':+5}, factions:{'왕당파':-5}}}]}],
+                '1796-상반기': [{k:'[역사] 이탈리아 원정군 사령관', desc:'당신은 이탈리아 원정군 총사령관으로 임명되었습니다. 오합지졸 병사들 앞에서 첫 연설을 해야 합니다.', choices:[{text:'"병사들이여, 그대들은 헐벗고 굶주렸다..."', effects:{stats:{'군사':+15, '민중지지':+5}}}, {text:'엄격한 군율을 강조한다', effects:{stats:{'군사':+10, '안정':+5}}}]}],
+                '1797-하반기': [{k:'[역사] 캄포포르미오 조약', desc:'오스트리아와의 전쟁에서 승리한 당신은 정부의 허락 없이 단독으로 강화 조약을 맺습니다.', choices:[{text:'프랑스의 영광을 위해 결단한다', effects:{stats:{'군사':+10, '민중지지':+10, '안정':-10}, factions:{'푀양클럽':-10}}}, {text:'정부의 훈령을 기다린다', effects:{stats:{'안정':+5}}}]}],
+                '1798-상반기': [{k:'[역사] 이집트 원정', desc:'총재정부는 당신의 인기를 견제하기 위해 이집트 원정을 제안합니다. 미지의 동방에서 새로운 영광을 찾겠습니까?', choices:[{text:'제안을 수락하고 동방으로 떠난다', effects:{stats:{'군사':+10, '민중지지':+5, '재정':-15}}}, {text:'거절하고 파리에 남아 정치적 기반을 다진다', effects:{stats:{'군사':-20, '안정':-10}, factions:{'푀양클럽':+10, '자코뱅클럽':-5}}}]}],
+                '1799-하반기': [{k:'[역사] 브뤼메르 18일 쿠데타', desc:'이집트에서 돌아온 당신에게 국민들의 기대가 쏠립니다. 무능한 총재정부를 뒤엎고 프랑스를 구할 때입니다.', choices:[{text:'"배는 불탔다." 즉시 파리로 향해 기회를 잡는다', effects:{stats:{'군사':-5, '민중지지':+15, '안정':-10}}}, {text:'상황을 관망하며 정치적 동맹을 모색한다', effects:{stats:{'안정':+10, '민중지지':+5}, factions:{'푀양클럽':+10}}}]}],
+            },
+            [R.SANS]:{
+                '1789-상반기': [{k:'[역사] 바스티유로!', desc:'무기를 탈취하고 정치범을 석방하기 위해 바스티유로 향합니다. 당신은 선봉에 설 것입니다.', choices:[{text:'동지들을 이끌고 돌격한다', effects:{stats:{'민중지지':+15, '정통성':-10, '안정':-10}, factions:{'자코뱅클럽':+10}}}, {text:'신중하게 후방을 지원한다', effects:{stats:{'민중지지':+10, '정통성':-5, '안정':-5}, factions:{'자코뱅클럽':+5}}}]}],
+                '1789-하반기': [{k:'[역사] 베르사유로!', desc:'파리의 여성들이 굶주림에 지쳐 "빵을 달라!" 외치며 베르사유로 향합니다. 당신도 함께 하시겠습니까?', choices:[{text:'물론이다! 국왕을 파리로 데려와야 한다', effects:{stats:{'민중지지':+15, '정통성':-10}}}, {text:'폭력은 안 된다. 파리에서 지켜보겠다', effects:{stats:{'민중지지':+5, '안정':+5}}}]}],
+                '1791-상반기': [{k:'[역사] 샹 드 마르스의 학살', desc:'왕의 도주에 분노한 민중이 공화국을 요구하며 시위를 벌이다 국민경비대의 총에 쓰러졌습니다.', choices:[{text:'복수를 맹세한다', effects:{stats:{'민중지지':-10, '안정':-10}, factions:{'자코뱅클럽':+10, '푀양클럽':-15}}}, {text:'때를 기다리며 힘을 기른다', effects:{stats:{'민중지지':-10, '안정':-5}, factions:{}}}]}],
+                '1792-상반기': [{k:'[역사] 8월 10일 사건', desc:'왕이 외국과 내통했다는 소문이 돕니다. 분노한 민중은 왕이 머무는 튈르리 궁으로 향합니다.', choices:[{text:'선봉에 서서 궁을 점령하고 왕을 끌어낸다', effects:{stats:{'민중지지':+20,'정통성':-20,'안정':-15}, factions:{'자코뱅클럽':+15, '왕당파':-20}}}, {text:'공화정 수립을 요구하는 평화 시위를 벌인다', effects:{stats:{'민중지지':+10,'안정':-5}, factions:{'자코뱅클럽':+5}}}]}],
+                '1792-하반기': [{k:'[역사] 9월 학살', desc:'프로이센군이 접근한다는 소식에 흥분한 민중이 감옥을 습격하여 반혁명 혐의자들을 학살하고 있습니다.', choices:[{text:'혁명을 위해 어쩔 수 없는 일이다', effects:{stats:{'민중지지':+10, '안정':-20}, factions:{'자코뱅클럽':+5, '푀양클럽':-15}}}, {text:'광기를 멈춰야 한다. 동지들을 설득한다', effects:{stats:{'민중지지':-5, '안정':+10}, factions:{'푀양클럽':+5}}}]}],
+                '1793-상반기': [{k:'[역사] 최고가격제 요구', desc:'계속되는 물가 폭등에 민중의 삶이 피폐해졌습니다. 정부에 생필품 가격 통제를 요구해야 합니다.', choices:[{text:'의회를 포위하고 관철시킨다', effects:{stats:{'민중지지':+15, '재정':-15, '안정':-10}, factions:{'자코뱅클럽':+10, '푀양클럽':-10}}}, {text:'청원 운동을 벌여 여론을 형성한다', effects:{stats:{'민중지지':+10, '재정':-5}, factions:{'자코뱅클럽':+5}}}]}],
+                '1793-하반기': [{k:'[역사] 비기독교화 운동', desc:'이성의 시대를 열기 위해 교회와 가톨릭의 흔적을 지워야 한다는 주장이 거셉니다.', choices:[{text:'운동에 앞장선다', effects:{stats:{'정통성':-10}, factions:{'교회':-25, '자코뱅클럽':+10}}}, {text:'신앙의 자유는 존중해야 한다', effects:{stats:{'안정':+5}, factions:{'교회':+10, '자코뱅클럽':-5}}}]}],
+                '1794-상반기': [{k:'[역사] 에베르파의 몰락', desc:'당신과 같은 급진파를 이끌던 자크 에베르가 로베스피에르에게 숙청당했습니다. 이제 누구를 따라야 합니까?', choices:[{text:'로베스피에르를 지지한다', effects:{stats:{'안정':+5}, factions:{'자코뱅클럽':+5}}}, {text:'정부와 거리를 둔다', effects:{stats:{'민중지지':-5, '안정':-5}}}]}],
+                '1795-상반기': [{k:'[역사] 프레리알 봉기', desc:'테르미도르 반동 이후 물가가 치솟고 빵이 부족해졌습니다. 굶주린 민중이 다시 한번 봉기하려 합니다.', choices:[{text:'"빵과 93년 헌법을!" 국민공회로 진격한다', effects:{stats:{'민중지지':+20,'재정':-10,'안정':-18, '군사': -5}, factions:{'자코뱅클럽':+10, '푀양클럽':-15}}}, {text:'식량 배급을 요구하는 청원 운동을 벌인다', effects:{stats:{'민중지지':+10,'재정':-5}}}]}],
+                '1796-상반기': [{k:'[역사] 평등한 자들의 사회', desc:'그라쿠스 바뵈프가 "사유재산 철폐"와 "완전한 평등"을 주장하며 비밀결사를 제안합니다.', choices:[{text:'그의 혁명에 동참한다', effects:{stats:{'민중지지':+15, '안정':-20}, factions:{'자코뱅클럽':+10, '푀양클럽':-20}}, flags:{'babeufPlot': true}}, {text:'너무 위험한 사상이다. 거절한다', effects:{stats:{'안정':+5}, factions:{'자코뱅클럽':-5}}}]}],
+                '1797-하반기': [{k:'[역사] 프뤽티도르 쿠데타', desc:'선거에서 왕당파가 약진하자, 군부를 동원한 쿠데타가 일어났습니다. 이 쿠데타를 지지해야 할까요?', choices:[{text:'공화국을 위해 쿠데타를 지지한다', effects:{stats:{'안정':-10, '군사':+5}, factions:{'자코뱅클럽':+10, '왕당파':-15}}}, {text:'선거 결과를 존중해야 한다', effects:{stats:{'안정':+5, '민중지지':-5}, factions:{'푀양클럽':+10, '왕당파':+5}}}]}],
+                '1798-하반기': [{k:'[역사] 플로레알 쿠데타', desc:'이번엔 자코뱅이 선거에서 승리하자, 총재정부가 또다시 선거를 무효화시킵니다.', choices:[{text:'민중의 선거권을 위해 저항한다!', effects:{stats:{'민중지지':+15, '안정':-15}, factions:{'자코뱅클럽':+15}}}, {text:'총재정부의 힘이 너무 강하다. 침묵한다', effects:{stats:{'민중지지':-10}, factions:{'자코뱅클럽':-10}}}]}],
+                '1799-하반기': [{k:'[역사] 브뤼메르 쿠데타', desc:'나폴레옹이 쿠데타를 일으켰습니다. 민중의 편에 설 장군입니까, 아니면 새로운 독재자입니까?', choices:[{text:'그를 지지하여 총재정부를 타도한다', effects:{stats:{'안정':+10, '군사':+5}, factions:{'자코뱅클럽':-10}}}, {text:'공화국을 지키기 위해 쿠데타에 반대한다', effects:{stats:{'민중지지':+10, '군사':-5}, factions:{'자코뱅클럽':+10}}}]}],
+            },
+            
+            CONDITIONAL: [
+                { condition: (s) => s.role === R.LOUIS && s.stats['정통성'] >= 70 && s.factions['왕당파'] >= 70 && !s.over, event: { k:'[승리] 왕권신수설', desc:'왕권은 신으로부터 부여받은 신성한 것입니다. 당신의 권위가 프랑스 전역에 울려퍼집니다.', choices: [{text:'"왕은 지상의 그리스도이니, 프랑스는 부르봉 왕가가 통치하는 영원불멸의 왕국이니라!"', victory: true}]} },
+                { condition: (s) => s.role === R.ROBES && s.flags.robesSurvived && s.factions['자코뱅클럽'] >= 95 && !s.over, event: { k:'[승리] 덕의 공화국', desc:'공포를 이겨낸 공화국은 이제 덕치를 펼쳐야 합니다. 자코뱅의 지지가 최고조에 달했습니다.', choices: [{text:'최고 존재 축제를 열고 새로운 시대를 선포한다', victory: true}]} },
+                { condition: (s) => s.role === R.SANS && s.flags.babeufPlot && s.year >= 1797 && !s.over, event: { k:'[승리] 평등 공화국', desc:'바뵈프의 이상이 실현될 때가 왔습니다. 모든 것을 공유하는 진정한 공화국을 건설하십시오!', choices: [{text:'모든 토지와 공장을 국유화하고 완전한 평등을 선포한다!', victory: true}]} },
+                
+                { condition: (s) => s.role === R.LOUIS && s.year >= 1793 && s.flags.louisSurvived, event: { k:'[가상] 복위한 군주의 길', desc:'단두대를 피한 당신에게 왕당파가 결집합니다. 하지만 공화파의 저항도 만만치 않습니다.', choices: [{text:'입헌군주제를 공고히 한다 (푀양파와 연대)', effects:{stats:{'안정':+15, '정통성':+10}, factions:{'푀양클럽':+20, '왕당파':-10, '자코뱅클럽': -10}}}, {text:'절대왕정 복고를 시도한다 (왕당파 강화)', effects:{stats:{'정통성':+20, '안정':-15}, factions:{'왕당파':+25, '푀양클럽':-15, '자코뱅클럽':-20}}}]} },
+                { condition: (s) => s.role === R.ROBES && s.year >= 1795 && s.flags.robesSurvived, event: { k:'[가상] 혁명력 제정', desc:'과거와의 단절을 위해 새로운 달력, 혁명력을 제정하려 합니다.', choices:[{text:'과감하게 도입한다', effects:{stats:{'안정':-10, '정통성':-10}, factions:{'자코뱅클럽':+10, '교회':-15}}}, {text:'혼란이 우려된다. 시기상조다', effects:{stats:{'안정':+5}, factions:{'푀양클럽':+5}}}]} },
+            ],
+            RANDOM: [
+                {type: 'opportunity', k:'[랜덤] 대풍작', desc:'올해 농사가 잘 되어 식량 가격이 안정되었습니다.', choices: [{text:'농민들에게 세금을 감면해준다', effects:{stats:{'민중지지':+10, '재정':-5}}}, {text:'국고로 비축한다', effects:{stats:{'재정':+10, '민중지지':-5}}}] },
+                {type: 'political', k:'[랜덤] 반혁명 팸플릿', desc:'왕당파가 왕정복고를 주장하는 팸플릿을 살포하여 민심이 동요합니다.', choices: [{text:'인쇄소를 급습하여 주동자를 체포한다', effects:{stats:{'안정':+10, '민중지지':-5}, factions:{'왕당파':-10}}}, {text:'표현의 자유를 존중한다', effects:{stats:{'안정':-10}, factions:{'왕당파':+5, '푀양클럽':+5}}}] },
+                {type: 'chaos', k:'[랜덤] 군대의 불만', desc:'보급품 부족으로 군대 내에서 불만이 터져나옵니다.', choices: [{text:'특별 보너스를 지급하여 달랜다', effects:{stats:{'군사':+10, '재정':-10}}}, {text:'불만 주동자를 처벌하여 군기를 바로잡는다', effects:{stats:{'군사':-10, '안정':+10}}}] },
+                {type: 'political', k:'[랜덤] 살롱의 유행', desc:'계몽주의 사상을 논하는 살롱이 유행하며 공화주의 목소리가 커집니다.', choices: [{text:'지식인들을 후원한다', effects:{stats:{'민중지지':+5}, factions:{'푀양클럽':+5, '자코뱅클럽':+5, '교회':-5}}}, {text:'위험한 사상이다. 살롱을 폐쇄한다', effects:{stats:{'안정':+10, '민중지지':-5}, factions:{'푀양클럽':-5, '자코뱅클럽':-5}}}] },
+                {type: 'economy', k:'[랜덤] 해외 무역 차질', desc:'영국 해군의 방해로 해외 무역에 차질이 생겼습니다.', choices: [{text:'호송 함대를 꾸려 무역로를 확보한다', effects:{stats:{'재정':-10, '군사':+5}}}, {text:'국내 산업 육성으로 위기를 극복한다', effects:{stats:{'재정':-5, '안정':+5}}}] },
+                {type: 'economy', k:'[랜덤] 금융가들의 투기', desc:'아시냐 지폐 가치가 폭락하고 금융가들이 부를 축적합니다.', choices: [{text:'투기꾼들을 처벌하고 재산을 몰수한다', effects:{stats:{'재정':+15, '민중지지':+5}, factions:{'푀양클럽':-10}}}, {text:'시장의 논리에 맡긴다', effects:{stats:{'재정':-10, '민중지지':-5}, factions:{'푀양클럽':+5}}}] },
+                {type: 'chaos', k:'[랜덤] 지방의 반란', desc:'방데 지역에서 왕당파와 가톨릭 세력이 반란을 일으켰습니다.', choices: [{text:'군대를 보내 강력하게 진압한다', effects:{stats:{'군사':+10, '안정':+10, '민중지지':-10}}}, {text:'협상단을 보내 회유를 시도한다', effects:{stats:{'군사':-10, '안정':-10}, factions:{'왕당파':+5, '교회':+5}}}] },
+                {type: 'church', k:'[랜덤] 교황의 파문 위협', desc:'교황 비오 6세가 성직자 민사 기본법을 비난하며 혁명 지도자들을 파문하겠다고 위협합니다.', condition: (s) => s.factions['교회'] < 40, choices: [{text:'교황에게 유감을 표하고 관계 개선을 시도한다', effects:{stats:{'안정':+5}, factions:{'교회':+10}}}, {text:'내정간섭이라며 무시한다', effects:{stats:{'정통성':-10}, factions:{'교회':-10, '자코뱅클럽':+5}}}] },
+                {type: 'political', k:'[랜덤] 자코뱅의 압박', desc:'자코뱅 클럽이 "더 많은 피"를 원하며 급진적인 정책을 요구합니다.', condition: (s) => s.factions['자코뱅클럽'] > 70, choices: [{text:'그들의 요구를 일부 수용한다', effects:{stats:{'안정':-10}, factions:{'자코뱅클럽':+10, '푀양클럽':-10}}}, {text:'과격한 요구라며 거절한다', effects:{stats:{'안정':+5, '민중지지':-5}, factions:{'자코뱅클럽':-10, '푀양클럽':+5}}}] },
+                {type: 'political', k:'[랜덤] 푀양 클럽의 탄원', desc:'푀양 클럽이 사회 안정을 위해 급진파를 견제해야 한다는 탄원서를 제출했습니다.', condition: (s) => s.factions['푀양클럽'] > 60, choices: [{text:'탄원을 받아들여 온건 정책을 편다', effects:{stats:{'안정':+10}, factions:{'푀양클럽':+5, '자코뱅클럽':-10}}}, {text:'혁명의 후퇴라며 무시한다', effects:{stats:{'안정':-5}, factions:{'푀양클럽':-5, '자코뱅클럽':+5}}}] },
+            ]
+        };
+         
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => document.querySelectorAll(s);
+        const clamp = (n, min = 0, max = 100) => Math.max(min, Math.min(max, n));
+        const deepCopy = (o) => JSON.parse(JSON.stringify(o));
+        const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+        
+        function applyEffects(effects) {
+            if (!effects) return;
+            if (effects.stats) for (const k in effects.stats) if (state.stats[k] !== undefined) state.stats[k] = clamp(state.stats[k] + effects.stats[k]);
+            if (effects.factions) for (const k in effects.factions) if (state.factions[k] !== undefined) state.factions[k] = clamp(state.factions[k] + effects.factions[k]);
+            if (effects.flags) for (const k in effects.flags) state.flags[k] = effects.flags[k];
+        }
+
+        function log(line) {
+            const turnTag = `[${state.year}년 ${SEASONS[state.season]}]`;
+            state.log.push({ t: turnTag, line });
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `<span class="turn-tag">${turnTag}</span> ${line}`;
+            $('#log').appendChild(logEntry);
+            $('#log').scrollTop = $('#log').scrollHeight;
+        }
+
+        function drawAll() {
+            drawStats();
+            drawFactions();
+            drawArtifacts();
+            $('#roleName').textContent = state.role || '대기중';
+            $('#year').textContent = state.year;
+            $('#season').textContent = SEASONS[state.season];
+            
+            if (state.role) {
+                $('#victory-panel').style.display = 'block';
+                $('#victory-condition').textContent = ROLE_TRAITS[state.role].victoryText;
+            } else {
+                $('#victory-panel').style.display = 'none';
+            }
+        }
+        
+        function drawStats() { $('#stats').innerHTML = STAT_KEYS.map(k => `<div class="stat"><div class="stat-label">${k}</div><div class="bar"><div class="fill fill-${k}" style="width:${state.stats[k]}%"></div></div><div class="stat-value">${state.stats[k]}</div></div>`).join(''); }
+        function drawFactions() { $('#factions').innerHTML = FACTION_KEYS.map(k => `<div class="stat"><div class="stat-label">${k}</div><div class="bar"><div class="fill fill-${k}" style="width:${state.factions[k]}%"></div></div><div class="stat-value">${state.factions[k]}</div></div>`).join(''); }
+
+        function drawArtifacts() {
+            const container = $('#artifacts');
+            if (!state.artifacts) { container.innerHTML = `<p style="font-size: 0.875rem; color: var(--color-text-dim);">역할을 선택하면 나타납니다.</p>`; return; }
+            
+            container.innerHTML = state.artifacts.map((ab, index) => `
+                <div class="artifact-card">
+                    <div class="artifact-icon">${ab.icon}</div>
+                    <div class="artifact-info">
+                        <h4>${ab.name}</h4>
+                        <p>${ab.desc}</p>
+                    </div>
+                    <button class="btn artifact-btn" data-index="${index}" ${ab.used ? 'disabled' : ''}>${ab.used ? '사용 완료' : '사용'}</button>
+                </div>
+            `).join('');
+
+            $$('.artifact-btn:not([disabled])').forEach(btn => {
+                btn.addEventListener('click', (e) => useArtifact(parseInt(e.target.dataset.index)));
+            });
+        }
+        
+        function startScreen() {
+            $('#screen').innerHTML = `<div class="start-card"><h2>역할을 선택하세요</h2><p class="event-desc">각 역할은 고유한 특성과 승리 조건, 그리고 강력한 아티팩트를 가집니다.</p><div class="choice-container">${Object.entries(ROLE_TRAITS).map(([role, trait]) => `<button class="choice roleBtn" data-role="${role}"><div class="choice-text">${ICONS[role]} ${role}</div><p style="font-size:0.9rem; color:var(--color-text-dim); margin-bottom:0.75rem;">${trait.desc}</p><div class="victory-condition" style="margin-top: 1rem; text-align: left;">🏆 ${trait.victoryText}</div></button>`).join('')}</div></div>`;
+            $$('.roleBtn').forEach(b => b.addEventListener('click', () => chooseRole(b.dataset.role)));
+        }
+
+        function chooseRole(role) {
+            state.role = role;
+            state.artifacts = deepCopy(ARTIFACTS[role]).map(a => ({...a, used: false}));
+            log(`${role} 역할을 선택했습니다.`);
+            drawAll();
+            renderTurn();
+        }
+        
+        function useArtifact(index) {
+            const artifact = state.artifacts[index];
+            if (!artifact || artifact.used) return;
+            
+            artifact.used = true;
+            log(`아티팩트 사용: ✨ ${artifact.name}`);
+            applyEffects(artifact.effects);
+            drawAll();
+        }
+
+        function makeChoiceCard(eventObj) {
+            $('#screen').innerHTML = `<div class="event-card"><h2 class="event-title">${eventObj.k}</h2><p class="event-desc">${eventObj.desc}</p><div class="choice-container">${eventObj.choices.map((c, i) => {
+                let effectsHtml = '';
+                if (c.effects) {
+                    const isNapoleon = state.role === R.NAPO;
+                    if (c.effects.stats) effectsHtml += Object.entries(c.effects.stats).map(([k,v]) => `<span class="effect-tag ${v>0?'effect-positive':'effect-negative'}">${k} ${isNapoleon ? '??' : (v>0?'+':''
+)+v}</span>`).join('');
+                    if (c.effects.factions) effectsHtml += Object.entries(c.effects.factions).map(([k,v]) => `<span class="effect-tag ${v>0?'effect-positive':'effect-negative'}">${k} ${isNapoleon ? '??' : (v>0?'+':''
+)+v}</span>`).join('');
+                }
+                return `<button class="choice" data-idx="${i}"><div class="choice-text">${c.text}</div><div class="choice-effects">${effectsHtml}</div></button>`;
+            }).join('')}</div></div>`;
+
+            $$('.choice').forEach(btn => btn.addEventListener('click', () => {
+                const choice = eventObj.choices[Number(btn.dataset.idx)];
+                
+                if (choice.victory) {
+                     endGame(getVictoryMessage(state.role), true);
+                     return;
+                }
+                if (choice.defeat) {
+                    endGame(`💀 ${choice.defeatMessage}`, false);
+                    return;
+                }
+
+                applyEffects(choice.effects);
+                log(`${eventObj.k.replace(/\[.*?\]\s*/, '')}: "${choice.text}" 선택`);
+                drawAll();
+                nextTurn();
+            }));
+        }
+
+        let turnQueue = [];
+
+        function buildTurnQueue() {
+            turnQueue = [];
+            let pool = [];
+            const turnKey = `${state.year}-${SEASONS[state.season]}`;
+            
+            if (EVENTS[state.role] && EVENTS[state.role][turnKey]) {
+                pool.push(...deepCopy(EVENTS[state.role][turnKey]));
+            }
+            
+            EVENTS.CONDITIONAL.forEach(ce => { 
+                if (ce.condition(state)) {
+                     pool.push(deepCopy(ce.event));
+                }
+            });
+            
+            let randomChance = 0.3; 
+            if (state.stats['안정'] < 35) randomChance += 0.3;
+            if (state.stats['재정'] < 35) randomChance += 0.2;
+            if (pool.length === 0) randomChance = 1.0;
+
+            if (Math.random() < randomChance) {
+                let randomPool = EVENTS.RANDOM;
+                let eventType = 'general';
+                if (state.stats['안정'] < 35) eventType = 'chaos';
+                else if (state.stats['재정'] < 35) eventType = 'economy';
+                else if (state.factions['교회'] < 40 || state.factions['교회'] > 70) eventType = 'church';
+
+                let potentialEvents = randomPool.filter(e => e.type === eventType || (!e.type && !e.condition));
+                if(eventType !== 'general') {
+                    const conditionEvent = randomPool.find(e => e.condition && e.condition(state));
+                    if(conditionEvent) potentialEvents.push(conditionEvent);
+                }
+
+                if (potentialEvents.length > 0) {
+                    pool.push(deepCopy(rand(potentialEvents)));
+                }
+            }
+            
+            turnQueue = pool.map(event => {
+                event.desc = event.desc || event.k;
+                if(!event.choices || event.choices.length < 2) {
+                    event.choices = [
+                        { text: '대응한다', effects: event.effects || {} },
+                        { text: '상황을 관망한다', effects: {stats:{'안정':-5}} }
+                    ];
+                }
+                return event;
+            });
+        }
+
+        function getVictoryMessage(role) {
+            switch(role) {
+                case R.LOUIS: return '왕권신수설을 선포하여 절대왕정의 영광을 되찾았습니다!';
+                case R.ROBES: return '당신의 이념이 프랑스를 재패했습니다! 덕의 공화국이 도래했습니다.';
+                case R.NAPO: return '브뤼메르 쿠데타 성공! 당신이 프랑스의 새로운 지배자가 되었습니다.';
+                case R.SANS: return '평등 공화국 선포! 마침내 민중이 역사의 주인이 되었습니다.';
+                default: return '당신의 선택이 새로운 역사를 만들었습니다!';
+            }
+        }
+
+        function checkEnd() {
+            if (state.over) return true;
+
+            // Special Endings that can happen anytime
+            if (state.factions['교회'] >= 100) {
+                return endGame('🙏 이제 프랑스는 주님에게 바쳐졌습니다. 어떤 정치세력도 프랑스를 제대로 통치할 역량이 없다고 판단한 주님은 자신의 으뜸된 종으로 하여금 봉헌된 프랑스를 직접 통치하실 것입니다.', false);
+            }
+            if (state.role === R.LOUIS && state.stats['정통성'] >= 70 && state.factions['왕당파'] >= 70) {
+                return endGame(getVictoryMessage(R.LOUIS), true);
+            }
+            if (state.role === R.ROBES && state.flags.robesSurvived && state.factions['자코뱅클럽'] >= 95) {
+                return endGame(getVictoryMessage(R.ROBES), true);
+            }
+            if (state.role === R.SANS && state.flags.babeufPlot && state.year >= 1797) {
+                 return endGame(getVictoryMessage(R.SANS), true);
+            }
+
+
+            // Historical divergence points logic is now integrated into event choices, no separate check needed.
+            
+            // Faction collapse
+            if (state.role === R.LOUIS && state.factions['왕당파'] <= 0) return endGame('💔 왕당파의 지지를 모두 잃어 고립되었습니다. 당신의 시대는 끝났습니다.', false);
+            if (state.role === R.ROBES && state.factions['자코뱅클럽'] <= 0) return endGame('💔 자코뱅 클럽이 등을 돌렸습니다. 당신의 혁명은 실패했습니다.', false);
+            
+            // Stat collapse
+            const collapsedStat = STAT_KEYS.find(k => state.stats[k] <= 0);
+            if (collapsedStat) {
+                let reason = `프랑스가 붕괴했으며, `;
+                switch (state.role) {
+                    case R.LOUIS:
+                    case R.ROBES:
+                        reason += "당신은 단두대에서 사형되었습니다.";
+                        break;
+                    case R.NAPO:
+                        reason += "당신은 혁명의 적으로 몰려 단두대에서 사형되었습니다.";
+                        break;
+                    case R.SANS:
+                        return endGame(`💔 프랑스가 붕괴하자 외국 군대가 들이닥쳤습니다. 혁명은 진압되고 수많은 사람이 목숨을 잃었습니다.`, false);
+                }
+                return endGame(`💀 ${reason}`, false);
+            }
+            
+            // Time's up
+            if (state.year > END_YEAR || (state.year === END_YEAR && state.season >= 1)) {
+                if (state.role === R.NAPO) {
+                    if (state.stats['군사'] >= 90) return endGame(getVictoryMessage(R.NAPO), true);
+                    else return endGame('💔 쿠데타는 실패했습니다. 프랑스는 계속되는 혼란 속으로 빠져듭니다.', false);
+                }
+                 return endGame('⏰ 1799년 하반기, 혁명의 시대가 저물어갑니다.', false);
+            }
+            return false;
+        }
+
+        function endGame(reason, victory) {
+            if (state.over) return true;
+            state.over = true;
+            const victoryTitle = `🏆 ${victory ? '승리' : '패배'}`;
+            $('#screen').innerHTML = `<div class="end-card"><h2 class="${victory ? 'victory' : 'defeat'}">${victoryTitle}</h2><p class="event-desc">${reason}</p><button class="btn" id="again">🔄 다시 시작</button></div>`;
+            $('#again').addEventListener('click', resetGame);
+            return true;
+        }
+
+        function renderTurn() {
+            // Check for victory/defeat conditions before rendering the turn
+            if(checkEnd()) return;
+
+            drawAll();
+            buildTurnQueue();
+            if(turnQueue.length === 0){
+                nextTurn(); // If no events, proceed to next turn
+                return;
+            }
+            makeChoiceCard(turnQueue.shift());
+        }
+        
+        function nextTurn() {
+             if (state.year === END_YEAR && state.season === 1) {
+                if(!checkEnd()){
+                    // This is the final turn, so after this choice, the game ends.
+                    // Special check for napoleon's victory condition
+                     if (state.role === R.NAPO) {
+                        if (state.stats['군사'] >= 90) return endGame(getVictoryMessage(R.NAPO), true);
+                        else return endGame('💔 쿠데타는 실패했습니다. 프랑스는 계속되는 혼란 속으로 빠져듭니다.', false);
+                    }
+                    return endGame('⏰ 1799년 하반기, 혁명의 시대가 저물어갑니다.', false);
+                }
+                return;
+            }
+            
+            if (checkEnd()) return;
+
+            if (turnQueue.length > 0) {
+                makeChoiceCard(turnQueue.shift());
+            } else {
+                state.season++;
+                if (state.season >= SEASONS.length) {
+                    state.season = 0;
+                    state.year++;
+                }
+                log(`${state.year}년 ${SEASONS[state.season]}이 되었습니다.`);
+                renderTurn();
+            }
+        }
+
+        function resetGame() {
+            state = {
+                year: INITIAL_YEAR,
+                season: 0,
+                role: null,
+                stats: { '정통성': 50, '민중지지': 50, '재정': 50, '군사': 50, '안정': 50 },
+                factions: { '왕당파': 30, '교회': 70, '푀양클럽': 70, '자코뱅클럽': 30 },
+                log: [],
+                over: false,
+                flags: {},
+                artifacts: null
+            };
+            $('#log').innerHTML = '';
+            drawAll();
+            startScreen();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            $('#resetBtn').addEventListener('click', resetGame);
+            resetGame();
+        });
+    })();
+    </script>
+</body>
+</html>
+
